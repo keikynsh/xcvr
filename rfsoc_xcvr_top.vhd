@@ -332,6 +332,153 @@ begin
             end if;
         end if;
     end process;
+
+  inst_wrcore : entity work.xwr_core
+    generic map (
+--      g_dpram_initf => "../../../../bin/wrpc/wrc_phy16.bram",
+      g_dpram_initf => "",
+      g_dpram_size => 192 * 1024 / 4,
+      g_pcs_16bit => true,
+      g_records_for_phy => true,
+      g_aux_timing_config => g_AUX_TIMING_CONFIG
+    )
+    port map (
+      clk_sys_i => clk_62m5,
+      rst_n_i => rst_n,
+
+      clk_dmtd_i => clk_dmtd,
+      clk_ref_i => phy16_in.ref_clk,
+
+      clk_dmtd_over_i => open,
+      clk_aux_i => open,
+      clk_ext_i => open,
+      clk_ext_mul_i => open,
+      clk_ext_mul_locked_i => open,
+      clk_ext_stopped_i => open,
+      clk_ext_rst_o => open,
+      pps_ext_i => open,
+
+      dac_hpll_load_p1_o => hpll_load,
+      dac_hpll_data_o => hpll_data_out,
+      dac_dpll_load_p1_o => mpll_load,
+      dac_dpll_data_o => mpll_data_out,
+
+      phy_ref_clk_i => open,
+      phy_tx_data_o => open,
+      phy_tx_k_o => open,
+      phy_tx_disparity_i => open,
+      phy_tx_enc_err_i => open,
+      phy_rx_data_i => open,
+      phy_rx_rbclk_i => open,
+      phy_rx_rbclk_sampled_i => open,
+      phy_rx_k_i => open,
+      phy_rx_enc_err_i => open,
+      phy_rx_bitslide_i => open,
+      phy_mdio_master_o => open,
+      phy_mdio_master_i => open,
+      phy_rst_o => open,
+      phy_rdy_i => open,
+      phy_loopen_o => open,
+      phy_loopen_vec_o => open,
+      phy_tx_prbs_sel_o => open,
+      phy_sfp_tx_fault_i => open,
+      phy_sfp_los_i => open,
+      phy_sfp_tx_disable_o => open,
+      phy8_i => open,
+      phy8_o => open,
+
+      phy16_o => phy16_out,
+      phy16_i => phy16_in,
+
+      locksweep_phase_i => open,
+      locksweep_stat_i => open,
+
+      led_act_o => open,
+      scl_o => open,
+      scl_i => open,
+      sda_o => open,
+      sda_i => open,
+
+      sfp_det_i => sfp_mod_abs_i,
+      sfp_scl_o => sfp_scl_out,
+      sfp_scl_i => sfp_scl_b,
+      sfp_sda_o => sfp_sda_out,
+      sfp_sda_i => sfp_sda_b,
+
+      direct_tag0_i => open,
+      direct_tag0_valid_i => '0',
+
+      spi_sclk_o => open,
+      spi_ncs_o => open,
+      spi_mosi_o => open,
+      spi_miso_i => open,
+
+      owr_pwren_o => open,
+      owr_en_o => open,
+      owr_i => open,
+
+      uart_rxd_i => uart_tx,
+      uart_txd_o => uart_rx,
+
+      slave_i => wb_wrpc_out,
+      slave_o => wb_wrpc_in,
+
+      aux_master_i => open,
+      aux_master_o => open,
+
+      wrf_src_o => open,
+      wrf_src_i => open,
+      wrf_snk_o => open,
+      wrf_snk_i => open,
+
+      timestamps_o => open,
+      timestamps_ack_i => open,
+
+      abscal_txts_o => open,
+      abscal_rxts_o => open,
+
+      fc_tx_pause_req_i => open,
+      fc_tx_pause_delay_i => open,
+      fc_tx_pause_ready_o => open,
+
+      tm_link_up_o => open,
+      tm_time_valid_o => open,
+      tm_tai_o => open,
+      tm_cycles_o => open,
+      tm_clk_aux_lock_en_i => open,
+      tm_clk_aux_locked_o => open,
+
+      tm_dac_value_o => open,
+      tm_dac_wr_o => open,
+
+      pps_csync_o => open,
+      pps_valid_o => open,
+      pps_p_o => pmod1_7_t,
+      pps_led_o => open,
+
+      rst_aux_n_o => open,
+
+      led_link_o => open,
+      link_ok_o => open,
+
+      -- Auxiliary Timing (clk_ref)
+      aux_timing_serdes_locked_i  => aux_timing_serdes_locked,
+      utc_o                => utc_o,
+      aux_timing_o         => aux_timing_out,
+
+      aux_diag_i => open,
+      aux_diag_o => open,
+
+      btn1_i => open,
+      btn2_i => open
+    );
+  
+
+
+
+
+
+
     --  The common part of the gthe4.
     --  The values can be found in the top-level module generated when the common
     --  part is included.
