@@ -2,6 +2,10 @@ library ieee;
 use ieee.std_logic_1164.all;
 use ieee.numeric_std.all;
 
+use work.wishbone_pkg.all;
+use work.endpoint_pkg.all;
+use work.wr_timecode_pkg.all;
+
 entity rfsoc_xcvr_top is
     port (
         refclk0_n_i : in std_logic;
